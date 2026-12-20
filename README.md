@@ -70,11 +70,10 @@ Extend your workstation after completing the base setup.
   ```bash
   curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh | bash
   ```
-- **Native Vulkan & Windows Gaming Stack (`Turnip + Box64 + Wine WoW64 + DXVK`)** — Hardware-accelerated Linux & Windows gaming on **Adreno 840** via Turnip-KGSL, Zink (`MESA_VK_WSI_PRESENT_MODE=mailbox` flicker fix), **Box64 v0.4.5** (Dynarec), **Wine WoW64**, and **DXVK** (`d3d9`, `d3d10core`, `d3d11`, `dxgi` overrides on `native,builtin`). Includes PulseAudio (`winepulse.drv`) and ready-to-use desktop launchers:
-  - `scripts/turnip-kgsl.sh` — Turnip/Zink/Mailbox environment variables
-  - `scripts/wine-wrapper.sh` — `box64 /opt/wine/bin/wine` wrapper for `/usr/local/bin/wine`
-  - `desktop-launchers/` — `.desktop` launchers for OpenArena and 0 A.D.
-  - Launch Windows games/benchmarks with live HUD: `DXVK_HUD=fps,devinfo,api wine Game.exe`
+- **Native Vulkan & Windows Gaming Stack** — Direct **Adreno 840** Turnip-KGSL + Zink (`mailbox` flicker fix), **Box64 v0.4.5** (Dynarec), **Wine WoW64**, **DXVK**, and PulseAudio (`winepulse.drv`). Scripts & launchers live in `scripts/` and `desktop-launchers/`; full guide in the [Gaming Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine).
+  ```bash
+  DXVK_HUD=fps,devinfo,api wine Game.exe
+  ```
 - **VS Code Server** — Browser-based VS Code (`code-server`) for local development:
   ```bash
   curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh | bash
