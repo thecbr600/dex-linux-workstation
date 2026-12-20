@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=0 A.D. (Turnip)
+Comment=Startet 0 A.D. mit Adreno 840 Turnip/Zink & mailbox
+Exec=su - gamer -c 'DISPLAY=:0 PULSE_SERVER=tcp:127.0.0.1:4713 VK_ICD_FILENAMES=/opt/turnip-kgsl/share/vulkan/icd.d/freedreno_icd.aarch64.json GALLIUM_DRIVER=zink MESA_LOADER_DRIVER_OVERRIDE=zink MESA_VK_WSI_PRESENT_MODE=mailbox 0ad'
+Icon=0ad
+Terminal=false
+Categories=Game;

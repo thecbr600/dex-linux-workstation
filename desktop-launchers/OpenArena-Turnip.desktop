@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=OpenArena (Turnip)
+Comment=Startet OpenArena mit Adreno 840 Turnip/Zink & mailbox
+Exec=su - gamer -c 'DISPLAY=:0 PULSE_SERVER=tcp:127.0.0.1:4713 VK_ICD_FILENAMES=/opt/turnip-kgsl/share/vulkan/icd.d/freedreno_icd.aarch64.json GALLIUM_DRIVER=zink MESA_LOADER_DRIVER_OVERRIDE=zink MESA_VK_WSI_PRESENT_MODE=mailbox /usr/games/openarena +set com_maxfps 60 +set cg_drawFPS 1'
+Icon=openarena
+Terminal=false
+Categories=Game;

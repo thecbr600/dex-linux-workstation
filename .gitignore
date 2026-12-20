@@ -5,3 +5,10 @@ wiki/
 models/
 .trigger_token
 __pycache__/
+
+# Keine großen Wine/DXVK-Binärdateien oder Prefixes committen
+*.tar.gz
+*.tar.xz
+*.exe
+*.dll
+.wine/
