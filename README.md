@@ -49,13 +49,13 @@ Run completely in user space inside **Termux**:
 ### Step 1: Base System Setup
 Installs Debian 13 (Trixie) with a lean XFCE4 desktop, native Termux:X11 UNIX socket rendering, and PulseAudio TCP sound:
 ```bash
-pkg update -y && pkg install curl -y && curl -sSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh) | bash
+pkg update -y && pkg install curl -y && curl -sSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh | bash
 ```
 
 ### Step 2: Hardware GPU Acceleration Add-on (Universal)
 Enables 3D hardware acceleration via our VirGL/virpipe bridge, updates `~/desktop` and `~/mobile`, and disables window compositing for tear-free high-resolution external displays:
 ```bash
-curl -sSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-gpu.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-gpu.sh) | bash
+curl -sSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-gpu.sh | bash
 ```
 
 ---
@@ -68,23 +68,28 @@ Extend your workstation after completing the base setup.
 
 - **Local GPU AI Workstation (`DeX AI`)** — Native Adreno/Vulkan `llama-server` managed by an on-demand proxy (`0 MB` idle footprint, `Qwen3-4B Q5_K_M`, standalone desktop launcher, and Wear OS RAM/thermal alerts):
   ```bash
-  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh) | bash
+  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh | bash
   ```
+- **Native Vulkan & Windows Gaming Stack (`Turnip + Box64 + Wine WoW64 + DXVK`)** — Hardware-accelerated Linux & Windows gaming on **Adreno 840** via Turnip-KGSL, Zink (`MESA_VK_WSI_PRESENT_MODE=mailbox` flicker fix), **Box64 v0.4.5** (Dynarec), **Wine WoW64**, and **DXVK** (`d3d9`, `d3d10core`, `d3d11`, `dxgi` overrides on `native,builtin`). Includes PulseAudio (`winepulse.drv`) and ready-to-use desktop launchers:
+  - `scripts/turnip-kgsl.sh` — Turnip/Zink/Mailbox environment variables
+  - `scripts/wine-wrapper.sh` — `box64 /opt/wine/bin/wine` wrapper for `/usr/local/bin/wine`
+  - `desktop-launchers/` — `.desktop` launchers for OpenArena and 0 A.D.
+  - Launch Windows games/benchmarks with live HUD: `DXVK_HUD=fps,devinfo,api wine Game.exe`
 - **VS Code Server** — Browser-based VS Code (`code-server`) for local development:
   ```bash
-  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh) | bash
+  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh | bash
   ```
 - **Super Key Mapping** — Maps the hardware Super/Meta key to open the XFCE application menu:
   ```bash
-  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh) | bash
+  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh | bash
   ```
 - **Home Screen Shortcuts** *(native Termux)* — Creates 1-tap `DeX Desktop` & `DeX Mobile` icons via `Termux:Widget`:
   ```bash
-  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh) | bash
+  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh | bash
   ```
 - **Auto-Close X11 on Logout** *(native Termux)* — Closes `Termux:X11` and background services automatically when logging out of XFCE:
   ```bash
-  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh) | bash
+  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh | bash
   ```
 
 ---
@@ -97,6 +102,7 @@ All technical documentation, telemetry charts, and troubleshooting guides live i
 - **[Architecture & Stack](https://github.com/thecbr600/dex-linux-workstation/wiki/Architecture)** — PulseAudio TCP bridge, X11 UNIX sockets, and our LMK-safe Chromium wrapper.
 - **[Hardware & Benchmarks](https://github.com/thecbr600/dex-linux-workstation/wiki/Hardware-and-Benchmarks)** — Snapdragon 8 Elite vs. MediaTek Dimensity 9300+ (`glmark2`), 30-minute sustained load & 4.26-hour S26 Ultra soak telemetry, and full Redis source build verification.
 - **[Local GPU AI & Watch Telemetry](https://github.com/thecbr600/dex-linux-workstation/wiki/Local-GPU-AI)** — On-demand Vulkan `llama-server` proxy, custom `.gguf` model overrides, and Wear OS RAM/thermal watchdog.
+- **[Gaming: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)** — Direct Adreno 840 Vulkan driver setup, `mailbox` Termux:X11 flicker fix, Box64 Dynarec flags, and DXVK HUD verification.
 - **[Troubleshooting & FAQ](https://github.com/thecbr600/dex-linux-workstation/wiki/Troubleshooting-and-FAQ)** — Common PRoot constraints, VPN routing, and CDN cache tips.
 
 ---
