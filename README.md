@@ -70,10 +70,6 @@ Extend your workstation after completing the base setup.
   ```bash
   curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh | bash
   ```
-- **Native Vulkan & Windows Gaming Stack** — Direct **Adreno 840** Turnip-KGSL + Zink (`mailbox` flicker fix), **Box64 v0.4.5** (Dynarec), **Wine WoW64**, **DXVK**, and PulseAudio (`winepulse.drv`). Scripts & launchers live in `scripts/` and `desktop-launchers/`; full guide in the [Gaming Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine).
-  ```bash
-  DXVK_HUD=fps,devinfo,api wine Game.exe
-  ```
 - **VS Code Server** — Browser-based VS Code (`code-server`) for local development:
   ```bash
   curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh | bash
