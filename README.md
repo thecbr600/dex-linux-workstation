@@ -102,6 +102,13 @@ All technical documentation, telemetry charts, and troubleshooting guides live i
 
 ---
 
+### Experimental Status: MediaTek / `mali-panvk` (Galaxy Tab S10 Ultra)
+
+- **Baseline (PRoot + Zink + `MESA_VK_WSI_DEBUG=sw`):** `glmark2 --off-screen` ~207–211 (`terrain` 47–53 FPS), `vkmark` ~136, OpenGL 4.6 reported via Zink/PanVK.
+- **Current Blocker (Chromium 156):** Removing `--disable-gpu` / `--disable-software-rasterizer` from `/usr/local/bin/chromium` exposes GPU-process crashes (`exit 256`) at high X11 resolutions (`2960x1848`); full notes in [S10U PanVK Status](docs/s10u-panvk-status.md).
+
+---
+
 ## 5. Scope & Support Policy
 
 This project is an opinionated blueprint for desktop-replacement workflows on **modern flagship mobile hardware**:
