@@ -98,14 +98,17 @@ All technical documentation, telemetry charts, and troubleshooting guides live i
 - **[Hardware & Benchmarks](https://github.com/thecbr600/dex-linux-workstation/wiki/Hardware-and-Benchmarks)** — Snapdragon 8 Elite vs. MediaTek Dimensity 9300+ (`glmark2`), 30-minute sustained load & 4.26-hour S26 Ultra soak telemetry, and full Redis source build verification.
 - **[Local GPU AI & Watch Telemetry](https://github.com/thecbr600/dex-linux-workstation/wiki/Local-GPU-AI)** — On-demand Vulkan `llama-server` proxy, custom `.gguf` model overrides, and Wear OS RAM/thermal watchdog.
 - **[Gaming: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)** — Direct Adreno 840 Vulkan driver setup, `mailbox` Termux:X11 flicker fix, Box64 Dynarec flags, and DXVK HUD verification.
+- **[MediaTek / PanVK (Experimental)](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)** — Uncharted territory: Dimensity 9300+ / Immortalis-G720 research, current bottlenecks, and ongoing experiments (unsupported).
 - **[Troubleshooting & FAQ](https://github.com/thecbr600/dex-linux-workstation/wiki/Troubleshooting-and-FAQ)** — Common PRoot constraints, VPN routing, and CDN cache tips.
 
 ---
 
-### Experimental Status: MediaTek / `mali-panvk` (Galaxy Tab S10 Ultra)
+### Experimental Status: MediaTek / `mali-panvk` (Unsupported)
 
-- **Baseline (PRoot + Zink + `MESA_VK_WSI_DEBUG=sw`):** `glmark2 --off-screen` ~207–211 (`terrain` 47–53 FPS), `vkmark` ~136, OpenGL 4.6 reported via Zink/PanVK.
-- **Current Blocker (Chromium 156):** Removing `--disable-gpu` / `--disable-software-rasterizer` from `/usr/local/bin/chromium` exposes GPU-process crashes (`exit 256`) at high X11 resolutions (`2960x1848`); full notes in [S10U PanVK Status](docs/s10u-panvk-status.md).
+> **Experimental — No Official Support:** Running GPU-accelerated Linux in unrooted PRoot on MediaTek Dimensity / Mali-Immortalis hardware (tested on Galaxy Tab S10 Ultra) is strictly experimental and **not** comparable to the Snapdragon / Adreno (Turnip) baseline.
+
+- **Current Reality:** While we successfully activated the GPU path (`mali-panvk` + Zink + `MESA_VK_WSI_DEBUG=sw`), performance is still far from usable — `glmark2 --off-screen` currently scores only **~207–211** (`terrain` 47–53 FPS) and `vkmark` sits at **~136**, while Chromium 156 still hits GPU-process crashes (`exit 256`) at native resolution (`2960x1848`).
+- **Ongoing Work:** We are actively experimenting with this stack and will share updates as Mesa/PanVK and PRoot workarounds evolve. Full findings and research notes live in the **[MediaTek / PanVK (Experimental) Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
 
 ---
 
