@@ -119,4 +119,4 @@ This project is an opinionated blueprint for desktop-replacement workflows on **
 - **Hardware Baseline:** Modern ARM64 flagship SoC (Snapdragon 8 Gen series, MediaTek Dimensity 9000+ series), **12 GB+ RAM** (16 GB recommended), and **UFS 3.1 / 4.0** storage.
 - **No Legacy / Budget Support:** Issues regarding performance on sub-spec or legacy devices will be closed without triage.
 - **Debian 13 (Trixie) Only:** Alternate distributions (Ubuntu, Arch, Kali) are out of scope.
-- **Contributing:** PRs and technical discussions around `virglrenderer` IPC overhead, `seccomp`/PRoot optimizations, and automated storage sync (`rclone`) are welcome.
+- **Contributing:** PRs and technical discussions around **Turnip / Adreno** optimizations, **experimental MediaTek (`mali-panvk` / Zink / WSI)** bring-up, `seccomp`/PRoot overhead, and automated storage sync (`rclone`) are welcome.
