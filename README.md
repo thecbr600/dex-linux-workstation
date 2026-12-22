@@ -128,3 +128,7 @@ This project is an opinionated blueprint for desktop-replacement workflows on **
 - **No Legacy / Budget Support:** Issues regarding performance on sub-spec or legacy devices will be closed without triage.
 - **Debian 13 (Trixie) Only:** Alternate distributions (Ubuntu, Arch, Kali) are out of scope.
 - **Contributing:** PRs and technical discussions around **Turnip / Adreno** optimizations, **experimental MediaTek (`mali-panvk` / Zink / WSI)** bring-up, `seccomp`/PRoot overhead, and automated storage sync (`rclone`) are welcome.
+
+### Upstream Watch: AVF & Native Linux on Android
+
+We stay intentionally on **Termux + PRoot** with direct host GPU access (no root, Knox `0x0` intact), since current Snapdragon flagships still do not expose the non-protected VMs required by Android's **Linux Terminal (AVF)**. That said, we closely monitor **AVF** — along with the broader **Linux-on-Android** ecosystem (alternative runtimes, hypervisor changes, and GPU/compute backends). The moment something matures into a genuine, stable upgrade for this stack (such as a hybrid VM + host-GPU workflow), we will build, verify, and ship it here.
