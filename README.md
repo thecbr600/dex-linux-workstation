@@ -52,11 +52,18 @@ Installs Debian 13 (Trixie) with a lean XFCE4 desktop, native Termux:X11 UNIX so
 pkg update -y && pkg install curl -y && curl -sSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh | bash
 ```
 
-### Step 2: Hardware GPU Acceleration Add-on (Universal)
-Enables 3D hardware acceleration via our VirGL/virpipe bridge, updates `~/desktop` and `~/mobile`, and disables window compositing for tear-free high-resolution external displays:
+### Step 2: Hardware GPU Acceleration (Turnip / Adreno)
+Direct Adreno Vulkan acceleration (**Turnip-KGSL + Zink**) replaces the legacy VirGL/virpipe bridge without touching `setup.sh`.
+
+1. Follow the Turnip/Vulkan setup in the Wiki:
+   - **[Gaming & GPU: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)**
+2. Patch your `~/desktop` and `~/mobile` starters automatically via **[addon/install-turnip.sh](addon/install-turnip.sh)** (idempotent, creates `.bak` backups):
+
 ```bash
-curl -sSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-gpu.sh | bash
+curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-turnip.sh | bash
 ```
+
+> **Note:** Legacy VirGL (`addon/install-gpu.sh`) has been retired. For experimental MediaTek (`mali-panvk`) research, see **[MediaTek / PanVK (Experimental)](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
 
 ---
 
