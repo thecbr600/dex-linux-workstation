@@ -4,9 +4,6 @@ set -e
 echo "[*] DeX Workstation — Konfiguriere Turnip-KGSL / Zink GPU-Exports in ~/desktop & ~/mobile..."
 
 ICD_PATH="${TURNIP_ICD_PATH:-/opt/turnip-kgsl/share/vulkan/icd.d/freedreno_icd.aarch64.json}"
-TURNIP_BLOCK="export VK_ICD_FILENAMES=${ICD_PATH}
-export GALLIUM_DRIVER=zink
-export MESA_LOADER_DRIVER_OVERRIDE=zink"
 
 patch_starter() {
     local target="$1"
@@ -22,7 +19,11 @@ patch_starter() {
     fi
 
     # 1. Alte VirGL / virpipe-Zeilen entfernen
-    sed -i         -e '/virgl_test_server_android/d'         -e '/GALLIUM_DRIVER=virpipe/d'         -e '/MESA_GL_VERSION_OVERRIDE=4\.0/d'         "$target"
+    sed -i \
+        -e '/virgl_test_server_android/d' \
+        -e '/GALLIUM_DRIVER=virpipe/d' \
+        -e '/MESA_GL_VERSION_OVERRIDE=4\.0/d' \
+        "$target"
 
     # 2. Turnip/Zink-Exports nur einfügen, falls noch nicht vorhanden
     if grep -q "MESA_LOADER_DRIVER_OVERRIDE=zink" "$target"; then
@@ -37,15 +38,12 @@ icd = sys.argv[2]
 text = p.read_text(encoding="utf-8")
 
 anchor = "export PULSE_SERVER=tcp:127.0.0.1:4713"
-inject = (
-    f"{anchor}
-"
-    f"export VK_ICD_FILENAMES={icd}
-"
-    f"export GALLIUM_DRIVER=zink
-"
-    f"export MESA_LOADER_DRIVER_OVERRIDE=zink"
-)
+inject = "\n".join([
+    anchor,
+    f"export VK_ICD_FILENAMES={icd}",
+    "export GALLIUM_DRIVER=zink",
+    "export MESA_LOADER_DRIVER_OVERRIDE=zink",
+])
 
 if anchor not in text:
     raise SystemExit(f"Fehler: Anker '{anchor}' in {p} nicht gefunden.")
