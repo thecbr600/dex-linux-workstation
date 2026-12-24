@@ -111,7 +111,7 @@ All technical documentation, telemetry charts, and troubleshooting guides live i
 
 ---
 
-### MediaTek Status: GPU Pipeline Finalized (Entering Daily-Driver Testing)
+## 4.1 MediaTek Status: GPU Pipeline Finalized (Entering Daily-Driver Testing)
 
 > **Milestone Reached (Non-Root MediaTek Dimensity / Immortalis MC12):** The direct GPU pipeline on **Galaxy Tab S10 Ultra** (`PanVK` Vulkan 1.4 + `Zink` OpenGL 4.6 over `/dev/mali0`, Mesa 25.0.7) is now finalized and verified without breaking Debian package management. The stack is now transitioning into **real-world daily-driver testing**.
 
