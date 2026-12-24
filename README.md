@@ -49,21 +49,21 @@ Run completely in user space inside **Termux**:
 ### Step 1: Base System Setup
 Installs Debian 13 (Trixie) with a lean XFCE4 desktop, native Termux:X11 UNIX socket rendering, and PulseAudio TCP sound:
 ```bash
-pkg update -y && pkg install curl -y && curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh | bash
+pkg update -y && pkg install curl -y && curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/setup.sh) | bash
 ```
 
 ### Step 2: Hardware GPU Acceleration (Turnip / Adreno)
 Direct Adreno Vulkan acceleration (**Turnip-KGSL + Zink**) replaces the legacy VirGL/virpipe bridge without touching `setup.sh`.
 
 1. Follow the Turnip/Vulkan setup in the Wiki:
-   - **[Gaming & GPU: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)**
+  - **[Gaming & GPU: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)**
 2. Patch your `~/desktop` and `~/mobile` starters automatically via **[addon/install-turnip.sh](addon/install-turnip.sh)** (idempotent, creates `.bak` backups):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-turnip.sh | bash
+curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-turnip.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-turnip.sh) | bash
 ```
 
-> **Note:** Legacy VirGL (`addon/install-gpu.sh`) has been retired. For experimental MediaTek (`mali-panvk`) research, see **[MediaTek / PanVK (Experimental)](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
+> **Note:** Legacy VirGL (`addon/install-gpu.sh`) has been retired. For **MediaTek Immortalis (`PanVK` + `Zink` + `proot-fast`)** — where the GPU pipeline is now finalized and entering daily-driver testing — see the **[MediaTek / PanVK Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
 
 ---
 
@@ -75,24 +75,24 @@ Extend your workstation after completing the base setup.
 
 - **Local GPU AI Workstation (`DeX AI`)** — Native Adreno/Vulkan `llama-server` managed by an on-demand proxy (`0 MB` idle footprint, `Qwen3-4B Q5_K_M`, standalone desktop launcher, and Wear OS RAM/thermal alerts):
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh | bash
+  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/dex-ai/install.sh) | bash
   ```
 - **VS Code Server** — Browser-based VS Code (`code-server`) for local development:
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh | bash
+  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/install-code-server.sh) | bash
   ```
 - **Super Key Mapping** — Maps the hardware Super/Meta key to open the XFCE application menu:
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh | bash
+  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/enable-super-key.sh) | bash
   ```
   > *Samsung DeX:* Enable **Intercept system shortcuts** in **Termux:X11 → Preferences → Keyboard**, allow **Termux:X11 KeyInterceptor** in Android Accessibility, and restart Termux:X11 ([details](https://github.com/thecbr600/dex-linux-workstation/wiki/Android-Setup#super--windows-key-on-samsung-dex)).
 - **Home Screen Shortcuts** *(native Termux)* — Creates 1-tap `DeX Desktop` & `DeX Mobile` icons via `Termux:Widget`:
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh | bash
+  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh) | bash
   ```
 - **Auto-Close X11 on Logout** *(native Termux)* — Closes `Termux:X11` and background services automatically when logging out of XFCE:
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh | bash
+  curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/autoclose.sh) | bash
   ```
 
 ---
@@ -106,17 +106,22 @@ All technical documentation, telemetry charts, and troubleshooting guides live i
 - **[Hardware & Benchmarks](https://github.com/thecbr600/dex-linux-workstation/wiki/Hardware-and-Benchmarks)** — Snapdragon 8 Elite vs. MediaTek Dimensity 9300+ (`glmark2`), 30-minute sustained load & 4.26-hour S26 Ultra soak telemetry, and full Redis source build verification.
 - **[Local GPU AI & Watch Telemetry](https://github.com/thecbr600/dex-linux-workstation/wiki/Local-GPU-AI)** — On-demand Vulkan `llama-server` proxy, custom `.gguf` model overrides, and Wear OS RAM/thermal watchdog.
 - **[Gaming: Turnip, Box64 & Wine/DXVK](https://github.com/thecbr600/dex-linux-workstation/wiki/Gaming-Turnip-Box64-Wine)** — Direct Adreno 840 Vulkan driver setup, `mailbox` Termux:X11 flicker fix, Box64 Dynarec flags, and DXVK HUD verification.
-- **[MediaTek / PanVK (Experimental)](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)** — Uncharted territory: Dimensity 9300+ / Immortalis-G720 research, current bottlenecks, and ongoing experiments (unsupported).
+- **[MediaTek / PanVK & `proot-fast`](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)** — Dimensity 9300+ / Immortalis-G720 direct `/dev/mali0` GPU pipeline (`PanVK` + `Zink`), minimal `PR_ioctl`-only `proot-fast` (`v5.1.107.105`), A/B benchmarks, and X11/WSI fixes.
 - **[Troubleshooting & FAQ](https://github.com/thecbr600/dex-linux-workstation/wiki/Troubleshooting-and-FAQ)** — Common PRoot constraints, VPN routing, and CDN cache tips.
 
 ---
 
-### Experimental Status: MediaTek / `mali-panvk` (Unsupported)
+### MediaTek Status: GPU Pipeline Finalized (Entering Daily-Driver Testing)
 
-> **Experimental — No Official Support:** Running GPU-accelerated Linux in unrooted PRoot on MediaTek Dimensity / Mali-Immortalis hardware (tested on Galaxy Tab S10 Ultra) is strictly experimental and **not** comparable to the Snapdragon / Adreno (Turnip) baseline.
+> **Milestone Reached (Non-Root MediaTek Dimensity / Immortalis MC12):** The direct GPU pipeline on **Galaxy Tab S10 Ultra** (`PanVK` Vulkan 1.4 + `Zink` OpenGL 4.6 over `/dev/mali0`, Mesa 25.0.7) is now finalized and verified without breaking Debian package management. The stack is now transitioning into **real-world daily-driver testing**.
 
-- **Current Reality:** While we successfully activated the GPU path (`mali-panvk` + Zink + `MESA_VK_WSI_DEBUG=sw`), performance is still far from usable — `glmark2 --off-screen` currently scores only **~207–211** (`terrain` 47–53 FPS) and `vkmark` sits at **~136**, while Chromium 156 still hits GPU-process crashes (`exit 256`) at native resolution (`2960x1848`).
-- **Ongoing Work:** We are actively experimenting with this stack and will share updates as Mesa/PanVK and PRoot workarounds evolve. Full findings and research notes live in the **[MediaTek / PanVK (Experimental) Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
+- **PRoot Removed from the GPU Hotpath (`proot-fast`):** Built a minimal-invasive port of only the `PR_ioctl` Seccomp-BPF filter (building on [DroidDeck](https://github.com/Droid-Deck/DroidDeck) `0004`/`0013`) onto upstream **`termux/proot v5.1.107.105`**. GPU `ioctl()` calls pass directly in-kernel (`SECCOMP_RET_ALLOW`), while `statx` file ownership (`stat:0:0:2`), `setpriv` (`RC 0`), and `apt`/`man-db` triggers remain 100% intact.
+- **Verified A/B Results (`PanVK-G720-Immortalis MC12`):**
+  - **PRoot `ioctl()` Interceptions (1 s `glmark2`):** `755` → **`0`** (**−100% `ptrace` stops** on the GPU path)
+  - **Vulkan (`vkmark` headless, `clear`):** `~307 FPS` → **`918 FPS`** (**~3.0× speedup**)
+  - **OpenGL 4.6 via Zink (`glmark2 --off-screen`, 3-scene A/B):** `204` → **`251`** (**+23.0%**, `build` +28.4%, `jellyfish` +25.8%)
+  - **Windowed X11 (`MESA_VK_WSI_DEBUG=sw`, GPU vs. CPU `llvmpipe`):** `terrain` jumps from **`1 FPS` (`2333 ms`)** to **`67–77 FPS` (`13.1 ms`)**; full `glmark2` windowed score **`101`** (simple scenes cap around ~105–110 FPS due to Termux:X11 SW-present overhead, without falling back to `llvmpipe`).
+- **Next Phase:** Real-world daily-driver validation (Chromium `chrome://gpu`, VS Code, audio, and long-session stability). Full technical write-up, regressions solved, and benchmark tables live in the **[MediaTek / PanVK Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.
 
 ---
 
@@ -127,7 +132,7 @@ This project is an opinionated blueprint for desktop-replacement workflows on **
 - **Hardware Baseline:** Modern ARM64 flagship SoC (Snapdragon 8 Gen series, MediaTek Dimensity 9000+ series), **12 GB+ RAM** (16 GB recommended), and **UFS 3.1 / 4.0** storage.
 - **No Legacy / Budget Support:** Issues regarding performance on sub-spec or legacy devices will be closed without triage.
 - **Debian 13 (Trixie) Only:** Alternate distributions (Ubuntu, Arch, Kali) are out of scope.
-- **Contributing:** PRs and technical discussions around **Turnip / Adreno** optimizations, **experimental MediaTek (`mali-panvk` / Zink / WSI)** bring-up, `seccomp`/PRoot overhead, and automated storage sync (`rclone`) are welcome.
+- **Contributing:** PRs and technical discussions around **Turnip / Adreno** optimizations, **MediaTek (`PanVK` / `Zink` / `proot-fast`)** tuning and daily-driver testing, `seccomp`/PRoot overhead, and automated storage sync (`rclone`) are welcome.
 
 ---
 
