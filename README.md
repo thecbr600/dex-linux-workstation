@@ -124,19 +124,23 @@ Full technical documentation, telemetry charts, and troubleshooting guides live 
 - **[MediaTek / PanVK & `proot-fast`](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)** — Dimensity 9300+ / Immortalis-G720 direct `/dev/mali0` GPU pipeline (`PanVK` + `Zink`), minimal `PR_ioctl`-only `proot-fast` (`v5.1.107.105`), A/B benchmarks, and X11/WSI fixes.
 - **[Troubleshooting & FAQ](https://github.com/thecbr600/dex-linux-workstation/wiki/Troubleshooting-and-FAQ)** — Common PRoot constraints, VPN routing, and CDN cache tips.
 
-### 4.1 MediaTek Status: Direct GPU Pipeline Finalized
+### 4.1 MediaTek Status: Direct GPU Pipeline & Zero-Copy X11
 
-On **Galaxy Tab S10 Ultra** (Dimensity / Immortalis MC12, non-root), the direct `/dev/mali0` pipeline (**PanVK Vulkan 1.4 + Zink OpenGL 4.6**, Mesa 25.0.7) is finalized and entering daily-driver validation. To eliminate GPU `ptrace` overhead without breaking Debian packaging, `proot-fast` ports only the minimal `PR_ioctl` Seccomp-BPF filter (building on [DroidDeck](https://github.com/Droid-Deck/DroidDeck) `0004`/`0013`) onto upstream **`termux/proot v5.1.107.105`** — keeping `statx` (`stat:0:0:2`), `setpriv` (`RC 0`), and `apt`/`man-db` triggers intact.
+On the Galaxy Tab S10 Ultra (Dimensity 9300+ / Immortalis-G720 MC12, 16 GB RAM, non-root), the direct `/dev/mali0` pipeline (**PanVK v1.7.0** `f434375`, Vulkan 1.4 + Debian **Mesa `25.0.7-2+deb13u1` Zink**, OpenGL 4.6) is working and in daily-driver validation. To remove GPU `ptrace` overhead without breaking Debian packaging, `proot-fast` ports only the minimal `PR_ioctl` Seccomp-BPF filter (based on DroidDeck `0004` / `0013`) onto upstream `termux/proot v5.1.107.105` — keeping `statx` (`stat:0:0:2`), `setpriv` (`RC 0`), and `apt` / `man-db` intact.
 
-| A/B Metric (`PanVK-G720-Immortalis MC12`) | Before | After | Delta |
+With an `EINTR`-safe `poll()` wait before `sync_file` import in `wsi_common_drm.c` (aligned with the open upstream [`JimVulkan/mali-panvk` PR #48](https://github.com/JimVulkan/mali-panvk/pull/48)), the earlier `MESA_VK_WSI_DEBUG=sw` workaround has been retired in favor of **flicker-free Zero-Copy** on Termux:X11 (`sw` remains only as a fallback/baseline).
+
+| A/B Metric (`PanVK-G720-Immortalis MC12`) | Before / Baseline | After (`proot-fast` + Zero-Copy) | Notes / Delta |
 | :--- | :---: | :---: | :--- |
-| **PRoot `ioctl()` interceptions** (1 s `glmark2`) | `755` | **`0`** | −100% `ptrace` stops on GPU path |
-| **Vulkan** (`vkmark` headless, `clear`) | `~307 FPS` | **`918 FPS`** | ~3.0× speedup |
-| **OpenGL 4.6 / Zink** (`glmark2 --off-screen`, 3-scene) | `204` | **`251`** | +23.0% (`build` +28.4%, `jellyfish` +25.8%) |
-| **Windowed X11 `terrain`** (`MESA_VK_WSI_DEBUG=sw`) | `1 FPS` (`2333 ms`) | **`67–77 FPS`** (`13.1 ms`) | GPU vs. `llvmpipe`; full score `101`* |
+| PRoot `ioctl()` interceptions (1 s `glmark2`) | `755` | **`0`** | −100% `ptrace` stops on GPU path |
+| Vulkan headless (`vkmark`, `clear`) | `~307 FPS` | **`918 FPS`** | ~3.0× speedup (`proot-fast` A/B) |
+| OpenGL 4.6 / Zink (`glmark2 --off-screen`, 3-scene: `build`/`jellyfish`/`refract`) | `204` | **`251`** | +23.0% (`build` +28.4%, `jellyfish` +25.8%) |
+| Windowed X11 `terrain` (`800×600`, `sw` vs. `llvmpipe` / Zero-Copy) | `1 FPS` (`2333 ms`) | **`78–86 FPS`** | Dec 25 `sw` was `67–77 FPS` (`13.1 ms`); `69 FPS` deep in 33-scene run |
+| Windowed X11 `vkmark` (`--winsys xcb -b clear`) | `150 FPS` (`sw`) | **`521–612 FPS`** | `577 FPS` (`1.733 ms`) at full clock |
+| Full windowed `glmark2` (`800×600`, 33 scenes) | `101` (`sw`*) | **`259`** | Full clock; 20/33 scenes sit at `~280 FPS` (`272–288 FPS`) |
+| `glmark2` `1600×900` (`jellyfish` / `refract`) | `59 FPS` (`sw`, `jellyfish`) | **`171–172` / `130–132 FPS`** (Eco) | Full clock: `183 / 134 FPS` on-screen vs. `229 / 153 FPS` off-screen |
 
-*\*Simple windowed scenes cap at ~105–110 FPS due to Termux:X11 SW-present overhead, without falling back to `llvmpipe`. Full write-up, regressions solved, and validation notes live in the **[MediaTek / PanVK Wiki](https://github.com/thecbr600/dex-linux-workstation/wiki/MediaTek-Experimental)**.*
-
+*\*Dec 25 `MESA_VK_WSI_DEBUG=sw` baseline capped simple windowed scenes around `~105–110 FPS` due to SW-present overhead. Our daily profile intentionally uses Samsung's **70% CPU cap** (`1.60 / 2.40 / 2.40 GHz`) for sustained thermals; unlocking full clocks (`2.00 / 2.85 / 3.40 GHz`) adds ~9–11% in short blocks (`800×600` 4-scene: `193 → 210`; 3-scene: `167 → 186`; isolated cold `refract`: `178–180 → 190 FPS`), while heavy sustained scenes dip under sequence/thermal load. At `1600×900`, Termux:X11 adds `~1 ms`/frame over `--off-screen`. See the **MediaTek/PanVK Wiki** (link here) for full traces, fixed regressions, and ongoing `dma_heap` / soak-test validation.*
 ---
 
 ## 5. Scope & Support Policy
