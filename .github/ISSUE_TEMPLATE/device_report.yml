@@ -5,19 +5,19 @@ labels: ["device-report", "verified-hardware"]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for testing the stack! Please fill in the details below so we can add your device to the official compatibility matrix."
+      value: "Thanks for testing the stack! Please fill in the details below so we can add your device to `COMPATIBILITY.md` with clear RAM, SoC/GPU, and video-output separation."
   - type: input
     id: device_model
     attributes:
       label: "Device Model"
-      placeholder: "e.g., Samsung Galaxy S24 Ultra / Galaxy Tab S9"
+      placeholder: "e.g., Samsung Galaxy S26 Ultra / Galaxy Tab S10 Ultra"
     validations:
       required: true
   - type: input
     id: soc_ram
     attributes:
       label: "SoC & RAM"
-      placeholder: "e.g., Snapdragon 8 Gen 3, 12 GB RAM"
+      placeholder: "e.g., Snapdragon 8 Elite Gen 5, 16 GB RAM"
     validations:
       required: true
   - type: dropdown
@@ -25,27 +25,52 @@ body:
     attributes:
       label: "Android / One UI Version"
       options:
+        - "One UI 9 (Android 17)"
+        - "One UI 8 (Android 16)"
         - "One UI 7 (Android 15)"
-        - "One UI 6.1.1 (Android 14)"
-        - "One UI 6.0 (Android 14)"
-        - "Older / Custom ROM / AOSP"
+        - "One UI 6.x (Android 14)"
+        - "Other / Android 12–13 / Custom ROM / AOSP"
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu_stack
+    attributes:
+      label: "Tested GPU / PRoot Stack"
+      options:
+        - "Base setup.sh only (stock Termux proot, no custom GPU driver)"
+        - "Snapdragon: Turnip-KGSL + Zink (stock proot)"
+        - "MediaTek: PanVK + Zink + proot-fast (Zero-Copy)"
+        - "Software rendering (llvmpipe) / Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: display_output
+    attributes:
+      label: "External Display / Video Output"
+      options:
+        - "Wired DeX / Native USB-C DP Alt Mode"
+        - "Wireless DeX / Smart View"
+        - "On-device tablet display"
+        - "Workaround (DisplayLink / VNC / xrdp / scrcpy)"
     validations:
       required: true
   - type: input
     id: glmark2_fps
     attributes:
       label: "glmark2 Score / FPS"
-      placeholder: "e.g., 165 FPS (or 'Not tested')"
+      placeholder: "e.g., 259 (800x600 windowed) or 'Not tested'"
   - type: checkboxes
     id: features
     attributes:
       label: "Verification Checklist"
       options:
-        - label: "VirGL hardware acceleration works without crashes"
+        - label: "GPU acceleration works without crashes (Turnip/Zink or PanVK/proot-fast)"
+        - label: "Chromium GPU / video playback tested (note codec & dropped frames below)"
         - label: "PulseAudio sound is synchronized with zero crackling"
-        - label: "No process kills by Android LMK under heavy load"
+        - label: "No process kills by Android LMK / PPK under load"
+        - label: "Disable child process restrictions & Unrestricted battery enabled"
   - type: textarea
     id: notes
     attributes:
       label: "Additional Observations & Tweaks"
-      placeholder: "Notes on resolution, DPI scaling tweaks, thermals, or specific addons tested..."
+      placeholder: "Notes on resolution, DPI scaling, thermals, Chromium codec/drops, add-ons tested (e.g., code-server, autoclose.sh), or Termux:X11 behavior..."
