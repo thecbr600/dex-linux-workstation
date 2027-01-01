@@ -1,0 +1,5 @@
+#!/bin/sh
+export GALLIUM_DRIVER=zink
+export OCL_ICD_VENDORS=/etc/OpenCL/vendors/rusticl.icd
+export RUSTICL_ENABLE=llvmpipe
+exec darktable --conf opencl=true --conf clplatform_rusticl=true --conf opencl_library=/opt/darktable-opencl/libcl_gpu_fix.so "$@"
